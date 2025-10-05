@@ -1,5 +1,10 @@
 ---
+import Navbar from "../components/Navbar.astro";
 
+//Component script, aquí se ejecuta solo en el servidor 
+//Server Only
+const name = "Isam David Espinosa Flores";
+const title = "Home Page";
 ---
 
 <html lang="en">
@@ -8,9 +13,47 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{title}</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<Navbar/>
+		<h1>{name}</h1>
+		<p>Momento actual: {new Date().toLocaleTimeString()}</p>
+		<p id="current-time"></p>
 	</body>
+	<footer>
+		Año 2023
+	</footer>
+
+	<script>
+		//Esto es typescript pero como estamos utilizando Astro, nos lo va a compilar a JavaScript
+		const footer = document.querySelector('footer') as HTMLElement;
+		const currentYear: number = new Date().getFullYear();
+		footer.innerHTML = `Año: ${currentYear}`;
+
+		//Tarea
+		//const p_time = document.getElementById('current-time')!;
+		setInterval(() => {
+			const currentTimeParagraph = document.querySelector('#current-time') as HTMLParagraphElement;
+			currentTimeParagraph.innerText = `Momento actual real: ${new Date().toLocaleTimeString()}`
+		}, 1000);
+		
+		// const currentTimeParagraph: string = new Date().toLocaleTimeString();
+		
+
+		// const p_time = document.getElementById('current-time')!;
+		// p_time.innerHTML = `Momento actual tarea: ${currentTime}`;
+
+		//Tarea a un nivel de tiempo real
+		// setInterval(() => {
+			// 	const currentTime: string = new Date().toLocaleTimeString();
+			// 	const p_time = document.getElementById('current-time')!;
+			// 	p_time.innerHTML = `Momento actual tarea: ${currentTime}`;
+			
+		// }, 1000);
+		
+		
+		
+
+	</script>
 </html>
