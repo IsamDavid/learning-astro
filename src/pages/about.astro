@@ -1,7 +1,23 @@
 ---
+import CustomTitle from "../components/customTitle.astro";
 import MainLayout from "../layouts/MainLayout.astro";
 ---
 <!-- Esto que parece como si fueran atributos se llaman Props, es para pasar los valores que queremos -->
 <MainLayout title = "About">
 	<h1>About</h1>
+	<CustomTitle title="Este es un custom title"/>
 </MainLayout>
+
+<!-- Este no es un estilo global, tiene un scope de este archivo, todo lo que venga como componente no estará aquí -->
+<!-- <style>
+	h1{
+		color: red;
+	}
+</style> -->
+<!-- Se pone el is:global para definir su alcance global y aplique también a componentes -->
+<!-- is:global -->
+<style is:global>
+	h1{
+		color: red;
+	}
+</style>

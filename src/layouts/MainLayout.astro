@@ -1,13 +1,18 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import Navbar from "../components/Navbar.astro";
+import '../styles/global.css';
 
+//Esto son las variables o valores diferentes que van a tener cada una de nuestras páginas, hay que definir todas 
+// las Props que vamos a tener para que en cada página la pasemos como si fuera un atributo de la etiqueta. 
 interface Props {
 	title: string;
+	bodyClass?: string;
 	age?: number;
 	isActive?: boolean;
 }
 
-const {title} = Astro.props;
+const {title, bodyClass} = Astro.props;
 
 ---
 <html lang="en">
@@ -17,9 +22,14 @@ const {title} = Astro.props;
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<ClientRouter/>
 	</head>
-	<body>
+	<body class={bodyClass}>
+		<!-- Este es un componente -->
         <Navbar/>
-        <slot/>
+		<!-- Aquí es donde va nuestro código único en cada una de nuestras páginas. -->
+        <main>
+			<slot/>
+		</main>
 	</body>
 </html>
